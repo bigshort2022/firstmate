@@ -1,0 +1,24 @@
+## S1 merged PR reported on first poll, exits
+$ fm-pr-follow.sh watch https://github.com/kunchenguid/firstmate/pull/8834
+WATCH MERGED https://github.com/kunchenguid/firstmate/pull/8834 at=2026-11-28T16:07:47Z commit=30dae608a56b8bb4b5324ba0ae0d3082cab3d679
+[exit=0 after 1s]
+
+## S2 closed-unmerged PR is terminal
+$ fm-pr-follow.sh watch https://github.com/kunchenguid/firstmate/pull/8837
+WATCH CLOSED https://github.com/kunchenguid/firstmate/pull/8837
+[exit=0 after 0s]
+
+## S3 ready PR reported once on first poll, no repeat (interval 3s, 12s window, exit 143=killed by window)
+$ fm-pr-follow.sh watch https://github.com/kunchenguid/firstmate/pull/8852 --interval 3
+WATCH READY https://github.com/kunchenguid/firstmate/pull/8852 head=d79147307cd83255b982d511deea52bbdef120cd
+[exit=143 after 12s]
+
+## S4 failed check reported once
+$ fm-pr-follow.sh watch https://github.com/kunchenguid/firstmate/pull/8851 --interval 3
+WATCH CHECK-FAILED https://github.com/kunchenguid/firstmate/pull/8851 head=d6e3d3c087a51c1e600436a08e250e7328e3d282 CI/Full suite:FAILURE
+[exit=143 after 13s]
+
+## S5 open PR with no checks stays silent (not READY)
+$ fm-pr-follow.sh watch https://github.com/kunchenguid/firstmate/pull/8809 --interval 3
+[exit=143 after 12s]
+

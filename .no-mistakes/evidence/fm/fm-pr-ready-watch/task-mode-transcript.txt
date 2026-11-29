@@ -1,0 +1,30 @@
+## S6 original incident: 'done' then 'paused: parked on review', meta deleted after landing; PR found by branch lookup in any state
+state files:
+fm-8797-rex-session.status
+working: implementing
+done: shipped
+paused: parked on review
+$ fm-pr-follow.sh watch --task fm-8797-rex-session --repo https://github.com/kunchenguid/firstmate --interval 3
+WATCH MERGED https://github.com/kunchenguid/firstmate/pull/8834 at=2026-11-28T16:07:47Z commit=30dae608a56b8bb4b5324ba0ae0d3082cab3d679
+[exit=0 after 2s]
+
+## S7 PR URL taken from status log (head branch matches task branch)
+$ fm-pr-follow.sh watch --task t7 --repo https://github.com/kunchenguid/firstmate --branch fm/fm-upstream-teardown-compose-pr2 --interval 3
+WATCH READY https://github.com/kunchenguid/firstmate/pull/8852 head=d79147307cd83255b982d511deea52bbdef120cd
+[exit=143 after 12s]
+
+## S8 adversarial: status log cites a foreign merged PR (#8834) before the task's own PR; must not report MERGED #8834
+$ fm-pr-follow.sh watch --task t8 --repo https://github.com/kunchenguid/firstmate --branch fm/fm-upstream-teardown-compose-pr2 --interval 3
+WATCH READY https://github.com/kunchenguid/firstmate/pull/8852 head=d79147307cd83255b982d511deea52bbdef120cd
+[exit=143 after 12s]
+
+## S9 task records gone and no PR ever opened for the branch -> TASK-CLOSED
+$ fm-pr-follow.sh watch --task fm-no-such-task-zz9 --repo https://github.com/kunchenguid/firstmate --interval 3
+WATCH TASK-CLOSED fm-no-such-task-zz9 (no PR found)
+[exit=0 after 1s]
+
+## S10 records gone, no PR bound, no --repo -> refuses instead of going silent
+$ fm-pr-follow.sh watch --task fm-no-such-task-zz9 --interval 3
+fm-pr-follow watch: task records are absent; supply --repo to look up its branch
+[exit=2 after 0s]
+

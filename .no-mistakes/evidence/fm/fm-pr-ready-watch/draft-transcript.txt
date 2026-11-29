@@ -1,0 +1,5 @@
+## S14 draft PR with all-green checks is not reported READY
+{"isDraft":true,"state":"OPEN","checks":["SUCCESS","SUCCESS","SUCCESS","SUCCESS","SUCCESS","SUCCESS","SUCCESS","SUCCESS","SUCCESS","SUCCESS"]}
+$ fm-pr-follow.sh watch https://github.com/kunchenguid/firstmate/pull/8008 --interval 3
+[exit=143 after 8s]
+

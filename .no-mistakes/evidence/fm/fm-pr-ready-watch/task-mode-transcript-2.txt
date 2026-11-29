@@ -1,0 +1,17 @@
+## S11 meta pr= wins over a status-log URL
+$ fm-pr-follow.sh watch --task t11 --repo https://github.com/kunchenguid/firstmate --interval 3
+WATCH CHECK-FAILED https://github.com/kunchenguid/firstmate/pull/8851 head=d6e3d3c087a51c1e600436a08e250e7328e3d282 CI/Full suite:FAILURE
+[exit=143 after 12s]
+
+## S12 blocked/needs-decision/failed lines appended after start are surfaced even when a later line follows; history before start is not replayed
+$ fm-pr-follow.sh watch --task t12 --repo https://github.com/kunchenguid/firstmate --branch fm/fm-worker-kill-guards-f1 --interval 2
+WATCH TASK blocked: need creds for X
+WATCH TASK needs-decision: pick A or B
+WATCH TASK failed: build broke
+[exit=143 after 12s]
+
+## S13 forge unreadable (GH_TOKEN set to an invalid value for this process only): one ERROR after 2 polls, then no repeat
+$ fm-pr-follow.sh watch https://github.com/kunchenguid/firstmate/pull/8852 --interval 1 --error-after 2
+WATCH ERROR cannot read https://github.com/kunchenguid/firstmate/pull/8852 from github for 2 consecutive polls
+[exit=143 after 10s]
+
